@@ -1,6 +1,27 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="portfolio-motion">
+@media (prefers-reduced-motion:no-preference){
+  @keyframes portfolio-enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+  @keyframes portfolio-gallery{0%,100%{translate:0 0}45%{translate:var(--gallery-drift) 0}}
+  .hero .nav,.hero .hero-title,.hero .hero-bottom{animation:portfolio-enter .75s cubic-bezier(.2,.65,.3,1) both}
+  .hero .hero-title{animation-delay:.12s}.hero .hero-bottom{animation-delay:.25s}
+  .marquee .track{--gallery-drift:clamp(44px,8vw,110px)}
+  .marquee .track:nth-child(2){--gallery-drift:clamp(-110px,-8vw,-44px)}
+  .marquee.motion-visible .track{animation:portfolio-gallery 4.5s ease-in-out both}
+}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+  if(!matchMedia('(prefers-reduced-motion:no-preference)').matches)return;
+  const gallery=document.querySelector('.marquee');if(!gallery)return;
+  if(!('IntersectionObserver' in window)){gallery.classList.add('motion-visible');return;}
+  const watcher=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting){gallery.classList.add('motion-visible');watcher.disconnect();}
+  },{threshold:.14});watcher.observe(gallery);
+},{once:true});
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Adharsh Thomas, co-founder of G3 AI Labs. Selected work in language models, computer vision and brain-inspired AI.">
